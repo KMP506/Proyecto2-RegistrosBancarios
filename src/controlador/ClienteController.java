@@ -86,8 +86,7 @@ public class ClienteController {
 
             if (dao.contarCuentas(idCliente) > 0) {
 
-                throw new BancoException(
-                        "El cliente tiene cuentas asociadas y no puede eliminarse.");
+                throw new BancoException( "El cliente tiene cuentas asociadas y no puede eliminarse.");
             }
 
             dao.eliminar(idCliente);
