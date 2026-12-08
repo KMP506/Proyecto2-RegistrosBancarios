@@ -9,5 +9,7 @@ package modelo.enums;
  * @author kevin
  */
 public enum TipoOperacion {
-    
+DEPOSITO,
+RETIRO,
+TRANSFERENCIA
 }

@@ -9,5 +9,9 @@ package modelo.enums;
  * @author kevin
  */
 public enum EstadoSolicitud {
-    
+    PENDIENTE,
+    PROCESANDO,
+    APLICADA,
+    RECHAZADA,
+    ERROR
 }

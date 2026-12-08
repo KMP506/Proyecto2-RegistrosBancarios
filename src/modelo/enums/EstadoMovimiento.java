@@ -9,5 +9,6 @@ package modelo.enums;
  * @author kevin
  */
 public enum EstadoMovimiento {
-    
+    APLICADO,
+    RECHAZADO
 }
