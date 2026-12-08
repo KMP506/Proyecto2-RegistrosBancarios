@@ -11,7 +11,7 @@ import javax.swing.JOptionPane;
  *
  * @author matam
  */
-public class PanelClientes extends javax.swing.JPanel {
+public class PanelClientes extends javax.swing.JPanel implements Recargable {
     
     private final ClienteController controlador = new ClienteController();
     private final ClienteTableModel modeloTabla = new ClienteTableModel();  
@@ -36,6 +36,12 @@ public class PanelClientes extends javax.swing.JPanel {
         initComponents();
         tblClientes.setModel(modeloTabla);
         configurarSeleccionTabla();
+        limpiarFormulario();
+        cargarClientes("");
+    }
+    @Override
+    public void recargar() {
+        txtBuscar.setText("");
         limpiarFormulario();
         cargarClientes("");
     }
