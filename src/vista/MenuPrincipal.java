@@ -3,6 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package vista;
+import controlador.CtrlOperaciones;
+import controlador.CtrlSolicitudes;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
 import javax.swing.JDialog;
@@ -14,7 +19,14 @@ import javax.swing.JPanel;
 public class MenuPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MenuPrincipal.class.getName());
+private PnlOperaciones vistaOperaciones;
+private PnlSolicitudes vistaSolicitudes;
+private CtrlOperaciones ctrlOperaciones;
+private CtrlSolicitudes ctrlSolicitudes;
 
+// Ventanas
+private JDialog dialogoOperaciones;
+private JDialog dialogoSolicitudes;
     /**
      * Creates new form MenuPrincipal
      */
@@ -23,7 +35,10 @@ public class MenuPrincipal extends javax.swing.JFrame {
         setTitle("Sistema de Gestión Bancaria");
         setLocationRelativeTo(null);
         configurarComponentes();
+        inicializarModulos();
+        configurarMenuSolicitudes();
     }
+    
     private void configurarComponentes() {
 
         pnlClientes.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
@@ -31,7 +46,54 @@ public class MenuPrincipal extends javax.swing.JFrame {
         pnlOperaciones.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         pnlHistorial.setCursor( Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
+    
+private void inicializarModulos() {
 
+    vistaOperaciones = new PnlOperaciones();
+    vistaSolicitudes = new PnlSolicitudes();
+
+    ctrlSolicitudes = new CtrlSolicitudes(vistaSolicitudes);
+
+    ctrlOperaciones = new CtrlOperaciones(
+            vistaOperaciones,
+            ctrlSolicitudes
+    );
+
+    dialogoOperaciones = crearDialogo(
+            vistaOperaciones,
+            "Operaciones bancarias"
+    );
+
+    dialogoSolicitudes = crearDialogo(
+            vistaSolicitudes,
+            "Procesamiento de solicitudes"
+    );
+}
+
+private JDialog crearDialogo(JPanel panel, String titulo) {
+    JDialog ventana = new JDialog(this, titulo, true);
+    ventana.setDefaultCloseOperation(
+            JDialog.HIDE_ON_CLOSE
+    );
+    ventana.setLayout(new BorderLayout());
+    ventana.add(panel, BorderLayout.CENTER);
+    ventana.pack();
+    ventana.setLocationRelativeTo(this);
+    return ventana;
+}
+
+private void configurarMenuSolicitudes() {
+    JMenuBar barraMenu = new JMenuBar();
+    JMenu menuProcesos = new JMenu("Procesos");
+    JMenuItem itemSolicitudes =
+            new JMenuItem("Procesamiento de solicitudes");
+    itemSolicitudes.addActionListener(e ->
+            dialogoSolicitudes.setVisible(true)
+    );
+    menuProcesos.add(itemSolicitudes);
+    barraMenu.add(menuProcesos);
+    setJMenuBar(barraMenu);
+}
     private void abrirPanel(JPanel panel, String titulo) {
 
         JDialog ventana = new JDialog(this, titulo, true);
@@ -377,7 +439,7 @@ public class MenuPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_pnlCuentasMouseClicked
 
     private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
-        abrirPanel(new PnlOperaciones(), "Operaciones bancarias");
+     dialogoOperaciones.setVisible(true);
     }//GEN-LAST:event_pnlOperacionesMouseClicked
 
     private void pnlHistorialMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlHistorialMouseClicked

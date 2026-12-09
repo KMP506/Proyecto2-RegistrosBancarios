@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package vista;
-
+import modelo.Cuenta;
 /**
  *
  * @author kevin
@@ -136,7 +136,7 @@ public class PnlOperaciones extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(pnlEncabezado, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                            .addComponent(pnlEncabezado, javax.swing.GroupLayout.DEFAULT_SIZE, 888, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblTipoOperacion)
@@ -253,11 +253,11 @@ public class PnlOperaciones extends javax.swing.JPanel {
         return rbtTransferencia;
     }
 
-    public javax.swing.JComboBox getCmbCuentaOrigen() {
+    public javax.swing.JComboBox<Cuenta> getCmbCuentaOrigen() {
         return cmbCuentaOrigen;
     }
 
-    public javax.swing.JComboBox getCmbCuentaDestino() {
+    public javax.swing.JComboBox<Cuenta> getCmbCuentaDestino() {
         return cmbCuentaDestino;
     }
 
@@ -282,8 +282,8 @@ public class PnlOperaciones extends javax.swing.JPanel {
     private javax.swing.JButton btnAgregarSolicitud;
     private javax.swing.JButton btnEjecutar;
     private javax.swing.JCheckBox chkSimularError;
-    private javax.swing.JComboBox<String> cmbCuentaDestino;
-    private javax.swing.JComboBox<String> cmbCuentaOrigen;
+    private javax.swing.JComboBox<Cuenta> cmbCuentaDestino;
+    private javax.swing.JComboBox<Cuenta> cmbCuentaOrigen;
     private javax.swing.ButtonGroup grupoTipoOperacion;
     private javax.swing.JLabel lblCuentaDestino;
     private javax.swing.JLabel lblCuentaOrigen;

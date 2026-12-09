@@ -33,7 +33,7 @@
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="pnlEncabezado" alignment="0" pref="388" max="32767" attributes="0"/>
+                          <Component id="pnlEncabezado" alignment="0" pref="888" max="32767" attributes="0"/>
                           <Group type="102" attributes="0">
                               <Group type="103" groupAlignment="0" attributes="0">
                                   <Component id="lblTipoOperacion" alignment="0" min="-2" max="-2" attributes="0"/>
@@ -232,7 +232,7 @@
         </Property>
       </Properties>
       <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Cuenta&gt;"/>
       </AuxValues>
     </Component>
     <Component class="javax.swing.JLabel" name="lblCuentaDestino">
@@ -259,7 +259,7 @@
         </Property>
       </Properties>
       <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;Cuenta&gt;"/>
       </AuxValues>
     </Component>
     <Component class="javax.swing.JLabel" name="lblMonto">

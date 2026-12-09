@@ -12,13 +12,13 @@ import java.sql.SQLException;
  * @author matam
  */
 public class ConexionBD {
-    
+ 
     private static final String URL =
-            "jdbc:mariadb://localhost:3306/sistema_bancario";
+            "jdbc:mariadb://localhost:3306/sistema_bancario?sslMode=disable";
 
-    private static final String USER = "root";
-    private static final String PASS = "";
-    
+    private static final String USER = "usuario_banco";
+    private static final String PASS = "Banco2026";
+
     public static Connection getConnection() throws SQLException {
         return DriverManager.getConnection(URL, USER, PASS);
     }
@@ -27,6 +27,7 @@ public class ConexionBD {
         try (Connection con = getConnection()) {
             return con.isValid(2);
         } catch (SQLException e) {
+            e.printStackTrace();
             return false;
         }
     }
