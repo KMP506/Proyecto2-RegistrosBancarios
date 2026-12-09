@@ -15,6 +15,7 @@ public class PnlOperaciones extends javax.swing.JPanel {
      */
     public PnlOperaciones() {
         initComponents();
+        actualizarCamposPorTipo();
     }
 
     /**
@@ -26,19 +27,273 @@ public class PnlOperaciones extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grupoTipoOperacion = new javax.swing.ButtonGroup();
+        pnlEncabezado = new javax.swing.JPanel();
+        lblTitulo = new javax.swing.JLabel();
+        lblTipoOperacion = new javax.swing.JLabel();
+        rbtDeposito = new javax.swing.JRadioButton();
+        rbtRetiro = new javax.swing.JRadioButton();
+        rbtTransferencia = new javax.swing.JRadioButton();
+        lblCuentaOrigen = new javax.swing.JLabel();
+        cmbCuentaOrigen = new javax.swing.JComboBox<>();
+        lblCuentaDestino = new javax.swing.JLabel();
+        cmbCuentaDestino = new javax.swing.JComboBox<>();
+        lblMonto = new javax.swing.JLabel();
+        txtMonto = new javax.swing.JTextField();
+        chkSimularError = new javax.swing.JCheckBox();
+        btnEjecutar = new javax.swing.JButton();
+        btnAgregarSolicitud = new javax.swing.JButton();
+
+        setBackground(new java.awt.Color(255, 255, 255));
+        setPreferredSize(new java.awt.Dimension(900, 600));
+
+        pnlEncabezado.setBackground(new java.awt.Color(21, 54, 120));
+        pnlEncabezado.setName("pnlEncabezado"); // NOI18N
+        pnlEncabezado.setPreferredSize(new java.awt.Dimension(900, 70));
+
+        lblTitulo.setFont(new java.awt.Font("Segoe UI", 1, 22)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        lblTitulo.setText("Operaciones bancarias");
+        lblTitulo.setName("lblTitulo"); // NOI18N
+
+        javax.swing.GroupLayout pnlEncabezadoLayout = new javax.swing.GroupLayout(pnlEncabezado);
+        pnlEncabezado.setLayout(pnlEncabezadoLayout);
+        pnlEncabezadoLayout.setHorizontalGroup(
+            pnlEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEncabezadoLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitulo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlEncabezadoLayout.setVerticalGroup(
+            pnlEncabezadoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEncabezadoLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(lblTitulo)
+                .addContainerGap(22, Short.MAX_VALUE))
+        );
+
+        lblTipoOperacion.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        lblTipoOperacion.setForeground(new java.awt.Color(0, 0, 0));
+        lblTipoOperacion.setText("Tipo de operación:");
+
+        grupoTipoOperacion.add(rbtDeposito);
+        rbtDeposito.setForeground(new java.awt.Color(0, 0, 0));
+        rbtDeposito.setSelected(true);
+        rbtDeposito.setText("Depósito");
+
+        grupoTipoOperacion.add(rbtRetiro);
+        rbtRetiro.setForeground(new java.awt.Color(0, 0, 0));
+        rbtRetiro.setText("Retiro");
+
+        grupoTipoOperacion.add(rbtTransferencia);
+        rbtTransferencia.setForeground(new java.awt.Color(0, 0, 0));
+        rbtTransferencia.setText("Transferencia");
+
+        lblCuentaOrigen.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCuentaOrigen.setForeground(new java.awt.Color(0, 0, 0));
+        lblCuentaOrigen.setText("Cuenta de origen:");
+
+        cmbCuentaOrigen.setBackground(new java.awt.Color(255, 255, 255));
+        cmbCuentaOrigen.setForeground(new java.awt.Color(0, 0, 0));
+
+        lblCuentaDestino.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblCuentaDestino.setForeground(new java.awt.Color(0, 0, 0));
+        lblCuentaDestino.setText("Cuenta de destino:");
+
+        cmbCuentaDestino.setBackground(new java.awt.Color(255, 255, 255));
+        cmbCuentaDestino.setForeground(new java.awt.Color(0, 0, 0));
+
+        lblMonto.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
+        lblMonto.setForeground(new java.awt.Color(0, 0, 0));
+        lblMonto.setText("Monto en colones:");
+
+        txtMonto.setBackground(new java.awt.Color(255, 255, 255));
+        txtMonto.setColumns(20);
+        txtMonto.setForeground(new java.awt.Color(0, 0, 0));
+
+        chkSimularError.setBackground(new java.awt.Color(255, 255, 255));
+        chkSimularError.setForeground(new java.awt.Color(255, 0, 0));
+        chkSimularError.setText("Simular error en transferencia");
+        chkSimularError.setEnabled(false);
+
+        btnEjecutar.setBackground(new java.awt.Color(0, 204, 102));
+        btnEjecutar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEjecutar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEjecutar.setText("Ejecutar  operacion");
+
+        btnAgregarSolicitud.setBackground(new java.awt.Color(21, 54, 120));
+        btnAgregarSolicitud.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnAgregarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
+        btnAgregarSolicitud.setText("Agregar solicitud");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(pnlEncabezado, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblTipoOperacion)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addComponent(rbtDeposito)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(rbtRetiro)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(rbtTransferencia)))
+                                .addGap(0, 0, Short.MAX_VALUE)))
+                        .addContainerGap())
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbCuentaOrigen, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbCuentaDestino, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(txtMonto)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblCuentaOrigen)
+                            .addComponent(lblCuentaDestino)
+                            .addComponent(lblMonto)
+                            .addComponent(chkSimularError))
+                        .addGap(0, 0, Short.MAX_VALUE))))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(btnEjecutar)
+                .addGap(18, 18, 18)
+                .addComponent(btnAgregarSolicitud)
+                .addGap(0, 106, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pnlEncabezado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblTipoOperacion)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(rbtDeposito)
+                    .addComponent(rbtTransferencia)
+                    .addComponent(rbtRetiro))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblCuentaOrigen)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbCuentaOrigen, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblCuentaDestino)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbCuentaDestino, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblMonto)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtMonto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkSimularError)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAgregarSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnEjecutar, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    public modelo.enums.TipoOperacion obtenerTipoOperacion() {
+        if (rbtDeposito.isSelected()) {
+            return modelo.enums.TipoOperacion.DEPOSITO;
+        }
+        if (rbtRetiro.isSelected()) {
+            return modelo.enums.TipoOperacion.RETIRO;
+        }
+        if (rbtTransferencia.isSelected()) {
+            return modelo.enums.TipoOperacion.TRANSFERENCIA;
+        }
+        return null;
+    }
+
+    public void actualizarCamposPorTipo() {
+        boolean deposito = rbtDeposito.isSelected();
+        boolean retiro = rbtRetiro.isSelected();
+        boolean transferencia = rbtTransferencia.isSelected();
+        lblCuentaOrigen.setVisible(!deposito);
+        cmbCuentaOrigen.setVisible(!deposito);
+        lblCuentaDestino.setVisible(!retiro);
+        cmbCuentaDestino.setVisible(!retiro);
+        chkSimularError.setEnabled(transferencia);
+        if (!transferencia) {
+            chkSimularError.setSelected(false);
+        }
+        revalidate();
+        repaint();
+    }
+
+    public void limpiarCampos() {
+        rbtDeposito.setSelected(true);
+        cmbCuentaOrigen.setSelectedIndex(-1);
+        cmbCuentaDestino.setSelectedIndex(-1);
+        txtMonto.setText("");
+        chkSimularError.setSelected(false);
+        actualizarCamposPorTipo();
+    }
+
+    public javax.swing.JRadioButton getRbtDeposito() {
+        return rbtDeposito;
+    }
+
+    public javax.swing.JRadioButton getRbtRetiro() {
+        return rbtRetiro;
+    }
+
+    public javax.swing.JRadioButton getRbtTransferencia() {
+        return rbtTransferencia;
+    }
+
+    public javax.swing.JComboBox getCmbCuentaOrigen() {
+        return cmbCuentaOrigen;
+    }
+
+    public javax.swing.JComboBox getCmbCuentaDestino() {
+        return cmbCuentaDestino;
+    }
+
+    public javax.swing.JTextField getTxtMonto() {
+        return txtMonto;
+    }
+
+    public javax.swing.JCheckBox getChkSimularError() {
+        return chkSimularError;
+    }
+
+    public javax.swing.JButton getBtnEjecutar() {
+        return btnEjecutar;
+    }
+
+    public javax.swing.JButton getBtnAgregarSolicitud() {
+        return btnAgregarSolicitud;
+    }
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAgregarSolicitud;
+    private javax.swing.JButton btnEjecutar;
+    private javax.swing.JCheckBox chkSimularError;
+    private javax.swing.JComboBox<String> cmbCuentaDestino;
+    private javax.swing.JComboBox<String> cmbCuentaOrigen;
+    private javax.swing.ButtonGroup grupoTipoOperacion;
+    private javax.swing.JLabel lblCuentaDestino;
+    private javax.swing.JLabel lblCuentaOrigen;
+    private javax.swing.JLabel lblMonto;
+    private javax.swing.JLabel lblTipoOperacion;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JPanel pnlEncabezado;
+    private javax.swing.JRadioButton rbtDeposito;
+    private javax.swing.JRadioButton rbtRetiro;
+    private javax.swing.JRadioButton rbtTransferencia;
+    private javax.swing.JTextField txtMonto;
     // End of variables declaration//GEN-END:variables
 }

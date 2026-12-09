@@ -3,18 +3,27 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package vista;
-
+import java.util.ArrayList;
+import javax.swing.JTable;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
+import modelo.Solicitud;
+import javax.swing.JButton;
 /**
  *
  * @author kevin
  */
 public class PnlSolicitudes extends javax.swing.JPanel {
 
+    private DefaultTableModel modeloTabla;
+    
     /**
      * Creates new form PnlSolicitudes
      */
     public PnlSolicitudes() {
         initComponents();
+        configurarTabla();
     }
 
     /**
@@ -26,19 +35,260 @@ public class PnlSolicitudes extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlEnacabezadoSolicitudes = new javax.swing.JPanel();
+        lblTituloSolicitudes = new javax.swing.JLabel();
+        spSolicitudes = new javax.swing.JScrollPane();
+        tblSolicitudes = new javax.swing.JTable();
+        btnIniciarProcesamiento = new javax.swing.JButton();
+        btnEliminarSolicitud = new javax.swing.JButton();
+
+        pnlEnacabezadoSolicitudes.setBackground(new java.awt.Color(21, 54, 120));
+        pnlEnacabezadoSolicitudes.setName("pnlEncabezadoSolicitudes"); // NOI18N
+        pnlEnacabezadoSolicitudes.setPreferredSize(new java.awt.Dimension(900, 70));
+
+        lblTituloSolicitudes.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblTituloSolicitudes.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloSolicitudes.setText("Procesamiento de solicitudes ");
+
+        javax.swing.GroupLayout pnlEnacabezadoSolicitudesLayout = new javax.swing.GroupLayout(pnlEnacabezadoSolicitudes);
+        pnlEnacabezadoSolicitudes.setLayout(pnlEnacabezadoSolicitudesLayout);
+        pnlEnacabezadoSolicitudesLayout.setHorizontalGroup(
+            pnlEnacabezadoSolicitudesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEnacabezadoSolicitudesLayout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addComponent(lblTituloSolicitudes)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlEnacabezadoSolicitudesLayout.setVerticalGroup(
+            pnlEnacabezadoSolicitudesLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlEnacabezadoSolicitudesLayout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addComponent(lblTituloSolicitudes)
+                .addContainerGap(25, Short.MAX_VALUE))
+        );
+
+        tblSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Operacion", "Cuenta origen ", "Cuenta destino", "Monto", "Estado", "Resultado", "Hilo"
+            }
+        ));
+        spSolicitudes.setViewportView(tblSolicitudes);
+
+        btnIniciarProcesamiento.setBackground(new java.awt.Color(0, 204, 102));
+        btnIniciarProcesamiento.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnIniciarProcesamiento.setForeground(new java.awt.Color(255, 255, 255));
+        btnIniciarProcesamiento.setText("Iniciar procesamiento ");
+
+        btnEliminarSolicitud.setBackground(new java.awt.Color(180, 35, 35));
+        btnEliminarSolicitud.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnEliminarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminarSolicitud.setText("Eliminar solicitud");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(spSolicitudes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
+                    .addComponent(pnlEnacabezadoSolicitudes, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 388, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnIniciarProcesamiento, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminarSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(pnlEnacabezadoSolicitudes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(spSolicitudes, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnIniciarProcesamiento)
+                    .addComponent(btnEliminarSolicitud))
+                .addContainerGap(12, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    
+private void configurarTabla() {
+
+    modeloTabla = new DefaultTableModel(
+        new Object[]{
+            "ID",
+            "Operación",
+            "Cuenta origen",
+            "Cuenta destino",
+            "Monto",
+            "Estado",
+            "Resultado",
+            "Hilo"
+        }, 0) {
+        @Override
+        public boolean isCellEditable(int fila, int columna) {
+            return false;
+        }
+    };
+    
+    tblSolicitudes.setModel(modeloTabla);
+    tblSolicitudes.setSelectionMode(
+        ListSelectionModel.SINGLE_SELECTION
+    );
+    tblSolicitudes.setAutoResizeMode(
+        JTable.AUTO_RESIZE_OFF
+    );
+    int[] anchos = {
+        50, 110, 110, 110, 100, 100, 220, 100
+    };
+    for (int i = 0; i < anchos.length; i++) {
+        tblSolicitudes.getColumnModel()
+            .getColumn(i)
+            .setPreferredWidth(anchos[i]);
+    }
+    spSolicitudes.setHorizontalScrollBarPolicy(
+        javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED
+    );
+}
+
+public void cargarSolicitudes(ArrayList<Solicitud> solicitudes) {
+    Runnable actualizar = () -> {
+        modeloTabla.setRowCount(0);
+        if (solicitudes == null) {
+            return;
+        }
+        for (Solicitud solicitud : solicitudes) {
+            if (solicitud == null) {
+                continue;
+            }
+            modeloTabla.addRow(new Object[]{
+                solicitud.getIdSolicitud(),
+                solicitud.getTipo(),
+                formatearCuenta(solicitud.getCuentaOrigen()),
+                formatearCuenta(solicitud.getCuentaDestino()),
+                solicitud.getMonto() == null
+                    ? "—"
+                    : "₡" + solicitud.getMonto().toPlainString(),
+                solicitud.getEstado(),
+                formatearTexto(solicitud.getResultado()),
+                formatearTexto(solicitud.getHilo())
+            });
+        }
+    };
+    if (SwingUtilities.isEventDispatchThread()) {
+        actualizar.run();
+    } else {
+        SwingUtilities.invokeLater(actualizar);
+    }
+}
+
+private String formatearCuenta(Integer cuenta) {
+    if (cuenta == null) {
+        return "—";
+    }
+    return cuenta.toString();
+}
+
+private String formatearTexto(String texto) {
+    if (texto == null || texto.trim().isEmpty()) {
+        return "—";
+    }
+    return texto;
+}
+
+    public void actualizarSolicitud(Solicitud solicitud) {
+        if (solicitud == null) {
+            return;
+        }
+        int id = solicitud.getIdSolicitud();
+        Object[] datos = {
+            solicitud.getIdSolicitud(),
+            solicitud.getTipo(),
+            formatearCuenta(solicitud.getCuentaOrigen()),
+            formatearCuenta(solicitud.getCuentaDestino()),
+            solicitud.getMonto() == null
+                ? "—"
+                : "₡" + solicitud.getMonto().toPlainString(),
+            solicitud.getEstado() == null
+                ? "—"
+                : solicitud.getEstado().toString(),
+            formatearTexto(solicitud.getResultado()),
+            formatearTexto(solicitud.getHilo())
+        };
+        Runnable actualizar = () -> {
+            for (int fila = 0; fila < modeloTabla.getRowCount(); fila++) {
+                Object idTabla = modeloTabla.getValueAt(fila, 0);
+                if (idTabla instanceof Number
+                        && ((Number) idTabla).intValue() == id) {
+                    for (int columna = 0; columna < datos.length; columna++) {
+                        modeloTabla.setValueAt(
+                            datos[columna],
+                            fila,
+                            columna
+                        );
+                    }
+                    return;
+                }
+            }
+        };
+        if (SwingUtilities.isEventDispatchThread()) {
+            actualizar.run();
+        } else {
+            SwingUtilities.invokeLater(actualizar);
+        }
+    }
+
+    public Integer obtenerIdSolicitudSeleccionada() {
+        int filaSeleccionada = tblSolicitudes.getSelectedRow();
+        if (filaSeleccionada == -1) {
+            return null;
+        }
+        int filaModelo = tblSolicitudes.convertRowIndexToModel(
+            filaSeleccionada
+        );
+        Object valor = modeloTabla.getValueAt(filaModelo, 0);
+        if (valor instanceof Number) {
+            return ((Number) valor).intValue();
+        }
+        return null;
+    }
+
+public void limpiarSeleccion() {
+    tblSolicitudes.clearSelection();
+}
+    
+public void setProcesando(boolean procesando) {
+    btnIniciarProcesamiento.setEnabled(!procesando);
+    btnEliminarSolicitud.setEnabled(!procesando);
+}
+
+public JTable getTblSolicitudes() {
+    return tblSolicitudes;
+}
+
+public JButton getBtnIniciarProcesamiento() {
+    return btnIniciarProcesamiento;
+}
+
+public JButton getBtnEliminarSolicitud() {
+    return btnEliminarSolicitud;
+}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminarSolicitud;
+    private javax.swing.JButton btnIniciarProcesamiento;
+    private javax.swing.JLabel lblTituloSolicitudes;
+    private javax.swing.JPanel pnlEnacabezadoSolicitudes;
+    private javax.swing.JScrollPane spSolicitudes;
+    private javax.swing.JTable tblSolicitudes;
     // End of variables declaration//GEN-END:variables
 }
