@@ -41,6 +41,7 @@ public class PnlSolicitudes extends javax.swing.JPanel {
         tblSolicitudes = new javax.swing.JTable();
         btnIniciarProcesamiento = new javax.swing.JButton();
         btnEliminarSolicitud = new javax.swing.JButton();
+        chkPruebaConcurrencia = new javax.swing.JCheckBox();
 
         pnlEnacabezadoSolicitudes.setBackground(new java.awt.Color(21, 54, 120));
         pnlEnacabezadoSolicitudes.setName("pnlEncabezadoSolicitudes"); // NOI18N
@@ -90,6 +91,10 @@ public class PnlSolicitudes extends javax.swing.JPanel {
         btnEliminarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
         btnEliminarSolicitud.setText("Eliminar solicitud");
 
+        chkPruebaConcurrencia.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        chkPruebaConcurrencia.setForeground(new java.awt.Color(0, 0, 0));
+        chkPruebaConcurrencia.setText("Activar prueba de concurrencia");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -102,7 +107,10 @@ public class PnlSolicitudes extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnIniciarProcesamiento, javax.swing.GroupLayout.DEFAULT_SIZE, 182, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
-                        .addComponent(btnEliminarSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(btnEliminarSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(chkPruebaConcurrencia)
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
@@ -112,11 +120,13 @@ public class PnlSolicitudes extends javax.swing.JPanel {
                 .addComponent(pnlEnacabezadoSolicitudes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(spSolicitudes, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 7, Short.MAX_VALUE)
+                .addComponent(chkPruebaConcurrencia)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnIniciarProcesamiento)
                     .addComponent(btnEliminarSolicitud))
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -269,6 +279,7 @@ public void limpiarSeleccion() {
 public void setProcesando(boolean procesando) {
     btnIniciarProcesamiento.setEnabled(!procesando);
     btnEliminarSolicitud.setEnabled(!procesando);
+    chkPruebaConcurrencia.setEnabled(!procesando);
 }
 
 public JTable getTblSolicitudes() {
@@ -283,9 +294,14 @@ public JButton getBtnEliminarSolicitud() {
     return btnEliminarSolicitud;
 }
 
+public boolean isPruebaConcurrencia() {
+    return chkPruebaConcurrencia.isSelected();
+}
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEliminarSolicitud;
     private javax.swing.JButton btnIniciarProcesamiento;
+    private javax.swing.JCheckBox chkPruebaConcurrencia;
     private javax.swing.JLabel lblTituloSolicitudes;
     private javax.swing.JPanel pnlEnacabezadoSolicitudes;
     private javax.swing.JScrollPane spSolicitudes;

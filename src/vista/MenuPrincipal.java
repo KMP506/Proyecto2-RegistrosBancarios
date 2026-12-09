@@ -12,6 +12,9 @@ import java.awt.BorderLayout;
 import java.awt.Cursor;
 import javax.swing.JDialog;
 import javax.swing.JPanel;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import javax.swing.JOptionPane;
 /**
  *
  * @author matam
@@ -48,27 +51,60 @@ private JDialog dialogoSolicitudes;
     }
     
 private void inicializarModulos() {
-
-    vistaOperaciones = new PnlOperaciones();
+vistaOperaciones = new PnlOperaciones();
     vistaSolicitudes = new PnlSolicitudes();
-
     ctrlSolicitudes = new CtrlSolicitudes(vistaSolicitudes);
-
     ctrlOperaciones = new CtrlOperaciones(
             vistaOperaciones,
             ctrlSolicitudes
     );
-
     dialogoOperaciones = crearDialogo(
             vistaOperaciones,
             "Operaciones bancarias"
     );
-
     dialogoSolicitudes = crearDialogo(
             vistaSolicitudes,
             "Procesamiento de solicitudes"
     );
+    dialogoSolicitudes.setSize(1200, 500);
+dialogoSolicitudes.setLocationRelativeTo(this);
+    configurarCierreSolicitudes();
 }
+
+private void configurarCierreSolicitudes() {
+    dialogoSolicitudes.setDefaultCloseOperation(
+            JDialog.DO_NOTHING_ON_CLOSE
+    );
+    dialogoSolicitudes.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosing(WindowEvent e) {
+            if (ctrlSolicitudes.isProcesando()) {
+                JOptionPane.showMessageDialog(
+                        dialogoSolicitudes,
+                        "Espere a que termine el procesamiento.",
+                        "Procesamiento en ejecucion",
+                        JOptionPane.WARNING_MESSAGE
+                );
+            } else {
+                dialogoSolicitudes.setVisible(false);
+            }
+        }
+    });
+}
+
+private boolean permitirAccesoModulo() {
+    if (ctrlSolicitudes.isProcesando()) {
+        JOptionPane.showMessageDialog(
+                this,
+                "Espere a que termine el procesamiento.",
+                "Modulo no disponible",
+                JOptionPane.WARNING_MESSAGE
+        );
+        return false;
+    }
+    return true;
+}
+
 
 private JDialog crearDialogo(JPanel panel, String titulo) {
     JDialog ventana = new JDialog(this, titulo, true);
@@ -431,19 +467,28 @@ private void configurarMenuSolicitudes() {
     }// </editor-fold>//GEN-END:initComponents
 
     private void pnlClientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlClientesMouseClicked
+             if (permitirAccesoModulo()) {
         abrirPanel(new PanelClientes(), "Gestión de clientes");
+    }
     }//GEN-LAST:event_pnlClientesMouseClicked
 
     private void pnlCuentasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlCuentasMouseClicked
+         if (permitirAccesoModulo()) {
         abrirPanel(new PanelCuentas(), "Gestión de cuentas");
+    }
     }//GEN-LAST:event_pnlCuentasMouseClicked
 
     private void pnlOperacionesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlOperacionesMouseClicked
-     dialogoOperaciones.setVisible(true);
+     if (permitirAccesoModulo()) {
+         ctrlOperaciones.cargarCuentas();
+        dialogoOperaciones.setVisible(true);
+    }
     }//GEN-LAST:event_pnlOperacionesMouseClicked
 
     private void pnlHistorialMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_pnlHistorialMouseClicked
+        if (permitirAccesoModulo()) {
         abrirPanel(new PanelHistorial(), "Historial de movimientos");
+    }
     }//GEN-LAST:event_pnlHistorialMouseClicked
 
     /**

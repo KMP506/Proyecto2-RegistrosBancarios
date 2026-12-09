@@ -65,7 +65,7 @@ public class CtrlOperaciones {
                 agregarSolicitudDesdeVista());
     }
 
-    private void cargarCuentas() {
+    public void cargarCuentas() {
         JComboBox comboOrigen = vista.getCmbCuentaOrigen();
         JComboBox comboDestino = vista.getCmbCuentaDestino();
         comboOrigen.removeAllItems();

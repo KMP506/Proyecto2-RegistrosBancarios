@@ -154,16 +154,55 @@ public class CtrlSolicitudes {
 
     private void iniciarDesdeVista() {
         try {
-            iniciarProcesamiento(false);
-        } catch (IllegalStateException | IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(
-                    vista,
-                    e.getMessage(),
-                    "Procesamiento de solicitudes",
-                    JOptionPane.WARNING_MESSAGE
-            );
+        boolean pruebaConcurrencia =
+                vista.isPruebaConcurrencia();
+        if (pruebaConcurrencia) {
+            validarPruebaConcurrencia();
+        }
+        iniciarProcesamiento(pruebaConcurrencia);
+    } catch (IllegalStateException | IllegalArgumentException e) {
+        JOptionPane.showMessageDialog(
+                vista,
+                e.getMessage(),
+                "Procesamiento de solicitudes",
+                JOptionPane.WARNING_MESSAGE
+        );
+    }
+    }
+    
+    
+private void validarPruebaConcurrencia() {
+    ArrayList<Solicitud> pendientes = new ArrayList<>();
+    for (Solicitud solicitud : solicitudes) {
+        if (solicitud.getEstado() == EstadoSolicitud.PENDIENTE) {
+            pendientes.add(solicitud);
         }
     }
+    if (pendientes.size() != 2) {
+        throw new IllegalArgumentException(
+                "La prueba requiere exactamente dos solicitudes pendientes.");
+    }
+    Solicitud primera = pendientes.get(0);
+    Solicitud segunda = pendientes.get(1);
+    BigDecimal montoPrueba = new BigDecimal("10000");
+    if (primera.getTipo() != TipoOperacion.RETIRO
+            || segunda.getTipo() != TipoOperacion.RETIRO) {
+        throw new IllegalArgumentException(
+                "Ambas solicitudes deben ser retiros.");
+    }
+    if (primera.getCuentaOrigen() == null
+            || !primera.getCuentaOrigen().equals(
+                    segunda.getCuentaOrigen())) {
+        throw new IllegalArgumentException(
+                "Ambos retiros deben realizarse sobre la misma cuenta.");
+    }
+    if (primera.getMonto().compareTo(montoPrueba) != 0
+            || segunda.getMonto().compareTo(montoPrueba) != 0) {
+        throw new IllegalArgumentException(
+                "Cada retiro debe ser de 10000 colones.");
+    }
+}
+
 
     private void eliminarDesdeVista() {
         Integer id = vista.obtenerIdSolicitudSeleccionada();
