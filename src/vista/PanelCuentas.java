@@ -3,18 +3,129 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package vista;
-
+import controlador.CuentaController;
+import modelo.Cliente;
+import modelo.Cuenta;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import java.awt.Color;
 /**
  *
  * @author matam
  */
-public class PanelCuentas extends javax.swing.JPanel {
+public class PanelCuentas extends javax.swing.JPanel implements Recargable {
+    private final CuentaController controller = new CuentaController();
+    private final CuentaTableModel modeloTabla = new CuentaTableModel();
 
-    /**
-     * Creates new form PanelCuentas
-     */
+    private List<Cliente> clientes = new ArrayList<>();
+    private boolean cargando = false;
+
     public PanelCuentas() {
         initComponents();
+       configurarComponentes();
+        recargar();
+    }
+
+    private void configurarComponentes() {
+
+        tblCuentas.setModel(modeloTabla);
+        tblCuentas.getColumnModel() .getColumn(3) .setCellRenderer(new MonedaCellRenderer());
+        btnCrearCuenta.setEnabled(false);
+        btnCerrarCuenta.setEnabled(false);
+        lblResultado.setText("");
+        tblCuentas.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                actualizarBotones();
+           }
+        });
+    }
+
+    @Override
+    public void recargar() {
+        cargarClientes();
+        cargarCuentas();
+    }
+
+    private void cargarClientes() {
+
+        cargando = true;
+
+        try {
+            clientes = controller.listarClientes();
+            cmbCliente.removeAllItems();
+            cmbFiltroCliente.removeAllItems();
+            cmbCliente.addItem("Seleccione un cliente");
+            cmbFiltroCliente.addItem("(Todos los clientes)");
+
+        for (Cliente cliente : clientes) {
+
+            String texto = cliente.getIdentificacion() + " - " + cliente.getNombre();
+
+                cmbCliente.addItem(texto);
+                cmbFiltroCliente.addItem(texto);
+            }
+
+        } catch (Exception e) {
+            mostrarResultado(e.getMessage(), false);
+
+        } finally {
+            cargando = false;
+            actualizarBotones();
+        }
+    }
+
+    private void cargarCuentas() {
+
+        try {
+            Integer idCliente = null;
+
+            int indice = cmbFiltroCliente.getSelectedIndex();
+
+            if (indice > 0 && indice <= clientes.size()) {
+                idCliente = clientes.get(indice - 1).getIdCliente();
+            }  
+
+            modeloTabla.setCuentas(controller.listar(idCliente));
+
+            tblCuentas.clearSelection();
+            actualizarBotones();
+
+        } catch (Exception e) {
+            mostrarResultado(e.getMessage(), false);
+            }
+    }
+
+    private Cuenta obtenerCuentaSeleccionada() {
+
+        int fila = tblCuentas.getSelectedRow();
+
+        if (fila == -1) {
+            return null;
+        }
+
+        int filaModelo = tblCuentas.convertRowIndexToModel(fila);
+
+            return modeloTabla.getCuenta(filaModelo);
+    }
+
+    private void actualizarBotones() {
+
+        btnCrearCuenta.setEnabled(cmbCliente.getSelectedIndex() > 0 );
+
+        Cuenta cuenta = obtenerCuentaSeleccionada();
+
+        btnCerrarCuenta.setEnabled(cuenta != null
+                && "ACTIVA".equals(cuenta.getEstado())&& cuenta.getSaldo().signum() == 0);
+    }
+
+    private void mostrarResultado(String mensaje, boolean exitoso) {
+        lblResultado.setText(exitoso ? "Correcto" : "Error");
+        lblResultado.setToolTipText(mensaje);
+        lblResultado.setForeground(exitoso ? new Color(35, 121, 76) : Color.RED);
+
+    JOptionPane.showMessageDialog( this, mensaje,exitoso ? "Operación exitosa" : "Error",
+            exitoso ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.ERROR_MESSAGE);
     }
 
     /**
@@ -26,19 +137,334 @@ public class PanelCuentas extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        btnCrearCuenta = new javax.swing.JButton();
+        btnCerrarCuenta = new javax.swing.JButton();
+        lblResultado = new javax.swing.JLabel();
+        cmbCliente = new javax.swing.JComboBox<>();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblCuentas = new javax.swing.JTable();
+        jLabel6 = new javax.swing.JLabel();
+        cmbFiltroCliente = new javax.swing.JComboBox<>();
+
+        jPanel1.setBackground(new java.awt.Color(21, 54, 120));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Gestión de cuentas");
+
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Sistema de Gestión Bancaria");
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/banco.png"))); // NOI18N
+
+        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/iconos/cuentas.png"))); // NOI18N
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(22, 22, 22)
+                .addComponent(jLabel8)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel1))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel7)
+                .addGap(16, 16, 16))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(17, 17, 17)
+                        .addComponent(jLabel7))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(11, 11, 11)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jLabel2))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel8)))
+                .addContainerGap(15, Short.MAX_VALUE))
+        );
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel2.setForeground(new java.awt.Color(255, 255, 255));
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel3.setText("Creación de cuentas bancarias");
+
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jLabel4.setText("Cliente:");
+
+        jLabel5.setFont(new java.awt.Font("Yu Gothic Light", 0, 12)); // NOI18N
+        jLabel5.setText("Resultado de la operación:");
+
+        btnCrearCuenta.setBackground(new java.awt.Color(35, 121, 76));
+        btnCrearCuenta.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCrearCuenta.setForeground(new java.awt.Color(255, 255, 255));
+        btnCrearCuenta.setText("Crear cuenta");
+        btnCrearCuenta.addActionListener(this::btnCrearCuentaActionPerformed);
+
+        btnCerrarCuenta.setBackground(new java.awt.Color(184, 62, 66));
+        btnCerrarCuenta.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnCerrarCuenta.setForeground(new java.awt.Color(255, 255, 255));
+        btnCerrarCuenta.setText("Cerrar cuenta");
+        btnCerrarCuenta.addActionListener(this::btnCerrarCuentaActionPerformed);
+
+        cmbCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Seleccione un cliente" }));
+        cmbCliente.addActionListener(this::cmbClienteActionPerformed);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addGap(30, 30, 30)
+                                .addComponent(jLabel3))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jLabel5)
+                                .addGap(36, 36, 36)
+                                .addComponent(lblResultado, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(btnCrearCuenta, javax.swing.GroupLayout.PREFERRED_SIZE, 289, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnCerrarCuenta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addGap(18, 18, 18)
+                                .addComponent(cmbCliente, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                .addContainerGap())
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(26, 26, 26)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnCerrarCuenta, javax.swing.GroupLayout.DEFAULT_SIZE, 42, Short.MAX_VALUE)
+                    .addComponent(btnCrearCuenta, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblResultado, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        tblCuentas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "ID", "Número de cuenta", "Propietario", "Saldo", "Fecha de apertura", "Estado"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.Integer.class, java.lang.String.class, java.lang.String.class, java.lang.Object.class, java.lang.Object.class, java.lang.String.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblCuentas.setRowHeight(28);
+        tblCuentas.setSelectionBackground(new java.awt.Color(23, 51, 108));
+        tblCuentas.setSelectionForeground(new java.awt.Color(255, 255, 255));
+        tblCuentas.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblCuentas.setShowGrid(false);
+        tblCuentas.setShowHorizontalLines(true);
+        jScrollPane1.setViewportView(tblCuentas);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 640, Short.MAX_VALUE)
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        jLabel6.setText("Filtrar por cliente:");
+
+        cmbFiltroCliente.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "(Todos los clientes)" }));
+        cmbFiltroCliente.addActionListener(this::cmbFiltroClienteActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbFiltroCliente, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(cmbFiltroCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearCuentaActionPerformed
+        int indice = cmbCliente.getSelectedIndex();
+
+        if (indice <= 0 || indice > clientes.size()) {
+            mostrarResultado("Seleccione un cliente.", false);
+            return;
+        }
+
+        try {
+            Cliente cliente = clientes.get(indice - 1);
+
+            int idCuenta = controller.crear(cliente.getIdCliente());
+
+            cmbCliente.setSelectedIndex(0);
+            cmbFiltroCliente.setSelectedIndex(0);
+
+            cargarCuentas();
+            mostrarResultado( "Cuenta creada correctamente. ID: " + idCuenta, true);
+
+        } catch (Exception e) {
+            mostrarResultado(e.getMessage(), false);
+        }
+    }//GEN-LAST:event_btnCrearCuentaActionPerformed
+
+    private void btnCerrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarCuentaActionPerformed
+        Cuenta cuenta = obtenerCuentaSeleccionada();
+
+        if (cuenta == null) {
+            mostrarResultado("Seleccione una cuenta.", false);
+            return;
+        }
+
+        if (!"ACTIVA".equals(cuenta.getEstado())) {
+            mostrarResultado("La cuenta ya está cerrada.", false);
+            return;
+        }
+
+        if (cuenta.getSaldo().signum() != 0) {
+            mostrarResultado( "La cuenta debe tener saldo cero para cerrarse.", false);
+                return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog( this, "¿Desea cerrar la cuenta seleccionada?",
+            "Confirmar cierre",JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            controller.cerrar(cuenta.getIdCuenta());
+
+            cargarCuentas();
+
+            mostrarResultado("Cuenta cerrada correctamente.", true);
+
+        } catch (Exception e) {
+            mostrarResultado(e.getMessage(), false);
+        }
+
+    }//GEN-LAST:event_btnCerrarCuentaActionPerformed
+
+    private void cmbClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbClienteActionPerformed
+        if (!cargando) {
+            actualizarBotones();
+        }
+    }//GEN-LAST:event_cmbClienteActionPerformed
+
+    private void cmbFiltroClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFiltroClienteActionPerformed
+        if (!cargando) {
+            cargarCuentas();
+        }
+    }//GEN-LAST:event_cmbFiltroClienteActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCerrarCuenta;
+    private javax.swing.JButton btnCrearCuenta;
+    private javax.swing.JComboBox<String> cmbCliente;
+    private javax.swing.JComboBox<String> cmbFiltroCliente;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblResultado;
+    private javax.swing.JTable tblCuentas;
     // End of variables declaration//GEN-END:variables
 }
