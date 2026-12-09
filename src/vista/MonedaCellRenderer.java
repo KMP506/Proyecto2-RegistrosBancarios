@@ -4,19 +4,18 @@
  */
 package vista;
 
-import java.text.NumberFormat;
-import java.util.Locale;
+import util.FormatoMoneda;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 /**
  *
  * @author matam
  */
-public class MonedaCellRenderer extends DefaultTableCellRenderer {
-
-    private final NumberFormat formato = NumberFormat.getCurrencyInstance( Locale.forLanguageTag("es-CR") );
+public class MonedaCellRenderer
+        extends DefaultTableCellRenderer {
 
     public MonedaCellRenderer() {
+
         setHorizontalAlignment(SwingConstants.RIGHT);
     }
 
@@ -24,8 +23,11 @@ public class MonedaCellRenderer extends DefaultTableCellRenderer {
     protected void setValue(Object valor) {
 
         if (valor instanceof Number numero) {
-            setText(formato.format(numero));
+
+            setText(FormatoMoneda.formatear(numero));
+
         } else {
+
             setText("");
         }
     }

@@ -8,6 +8,7 @@ import modelo.Cuenta;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.math.BigDecimal;
 /**
  *
  * @author matam
@@ -30,7 +31,8 @@ public class CuentaDAO {
         }
     }
 
-    public List<Cuenta> listar(Integer idCliente) throws SQLException {
+    public List<Cuenta> listar(Integer idCliente)
+            throws SQLException {
 
         List<Cuenta> cuentas = new ArrayList<>();
 
@@ -67,21 +69,30 @@ public class CuentaDAO {
 
                     Cuenta cuenta = new Cuenta();
 
-                    cuenta.setIdCuenta(rs.getInt("id_cuenta"));
-                    cuenta.setIdCliente(rs.getInt("id_cliente"));
-                    cuenta.setNumeroCuenta(rs.getString("numero_cuenta"));
-                    cuenta.setSaldo(rs.getBigDecimal("saldo"));
+                    cuenta.setIdCuenta(
+                            rs.getInt("id_cuenta"));
+
+                    cuenta.setIdCliente(
+                            rs.getInt("id_cliente"));
+
+                    cuenta.setNumeroCuenta(
+                            rs.getString("numero_cuenta"));
+
+                    cuenta.setSaldo(
+                            rs.getBigDecimal("saldo"));
 
                     cuenta.setFechaApertura(
                             rs.getTimestamp("fecha_apertura")
-                              .toLocalDateTime()
-                    );
+                              .toLocalDateTime());
 
-                    cuenta.setEstado(rs.getString("estado"));
-                    cuenta.setNombreCliente(rs.getString("nombre"));
+                    cuenta.setEstado(
+                            rs.getString("estado"));
+
+                    cuenta.setNombreCliente(
+                            rs.getString("nombre"));
+
                     cuenta.setIdentificacionCliente(
-                            rs.getString("identificacion")
-                    );
+                            rs.getString("identificacion"));
 
                     cuentas.add(cuenta);
                 }
@@ -107,6 +118,81 @@ public class CuentaDAO {
             ps.setInt(1, idCuenta);
 
             return ps.executeUpdate() == 1;
+        }
+    }
+
+    public Cuenta bloquearCuenta(Connection con, int idCuenta)
+            throws SQLException {
+
+        String sql = """
+            SELECT id_cuenta,
+                   id_cliente,
+                   numero_cuenta,
+                   saldo,
+                   fecha_apertura,
+                   estado
+            FROM cuentas
+            WHERE id_cuenta = ?
+            FOR UPDATE
+            """;
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idCuenta);
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    Cuenta cuenta = new Cuenta();
+
+                    cuenta.setIdCuenta(
+                            rs.getInt("id_cuenta"));
+
+                    cuenta.setIdCliente(
+                            rs.getInt("id_cliente"));
+
+                    cuenta.setNumeroCuenta(
+                            rs.getString("numero_cuenta"));
+
+                    cuenta.setSaldo(
+                            rs.getBigDecimal("saldo"));
+
+                    cuenta.setFechaApertura(
+                            rs.getTimestamp("fecha_apertura")
+                              .toLocalDateTime());
+
+                    cuenta.setEstado(
+                            rs.getString("estado"));
+
+                    return cuenta;
+                }
+
+                throw new IllegalArgumentException(
+                        "La cuenta seleccionada no existe.");
+            }
+        }
+    }
+
+    public void actualizarSaldo(Connection con, int idCuenta,
+            BigDecimal saldo) throws SQLException {
+
+        String sql = """
+            UPDATE cuentas
+            SET saldo = ?
+            WHERE id_cuenta = ?
+            """;
+
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setBigDecimal(1, saldo);
+            ps.setInt(2, idCuenta);
+
+            if (ps.executeUpdate() != 1) {
+
+                throw new SQLException(
+                        "No se pudo actualizar el saldo.");
+            }
         }
     }
 }

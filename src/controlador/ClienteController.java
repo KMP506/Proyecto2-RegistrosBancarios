@@ -9,6 +9,7 @@ import util.BancoException;
 import util.ErrorSqlUtil;
 import java.sql.SQLException;
 import java.util.List;
+import util.Validador;
 /**
  *
  * @author matam
@@ -97,25 +98,12 @@ public class ClienteController {
     }
 
     private void validarCliente(Cliente cliente)
-            throws BancoException {
+        throws BancoException {
 
-        validarCampo(cliente.getIdentificacion(), "Identificación", 20);
-        validarCampo(cliente.getNombre(), "Nombre", 120);
-        validarCampo(cliente.getTelefono(), "Teléfono", 20);
-        validarCampo(cliente.getCorreo(), "Correo", 120);
-    }
-
-    private void validarCampo(String valor, String campo, int maximo)
-            throws BancoException {
-
-        if (valor == null || valor.isBlank()) {
-            throw new BancoException(
-                    "El campo " + campo + " es obligatorio.");
-        }
-
-        if (valor.length() > maximo) {
-            throw new BancoException(
-                    campo + " no puede superar " + maximo + " caracteres.");
-        }
+        Validador.validarCampo(cliente.getIdentificacion(), "Identificación", 20);
+        Validador.validarCampo(cliente.getNombre(), "Nombre", 120);
+        Validador.validarCampo( cliente.getTelefono(), "Teléfono", 20);
+        Validador.validarCampo(cliente.getCorreo(), "Correo", 120);
+        Validador.validarCorreo(cliente.getCorreo());
     }
 }
